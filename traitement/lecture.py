@@ -39,7 +39,40 @@ def nettoyer_donnees(df):
 
     # Conserver uniquement les lignes valides
     df_propre = df_propre[~lignes_vides]
-    
+
+    # Verifier que les SIREN contiennent exactement 9 chiffres
+    siren_invalides = (df_propre["siren"].str.len() != 9) | (~df_propre["siren"].str.isdigit())
+
+    #compter les rejets
+    rejets["siren_invalide"]= int(siren_invalides.sum())
+
+    #supprimer les siren invalides
+    df_propre = df_propre[~siren_invalides]
+
+    #verifier la validite des departements
+    departements_invalides = (df_propre["departement"].str.len() != 2) | (~df_propre["departement"].str.isdigit())
+
+    #compter les rejets 
+    rejets["departement_invalide"] = int(departements_invalides.sum())
+
+    #supprimer les departements invalides
+    df_propre = df_propre[~departements_invalides]
+
+        # Convertir directement la colonne en dates
+    df_propre["date_contact"] = pd.to_datetime(
+        df_propre["date_contact"],
+        format="%Y-%m-%d",
+        errors="coerce"
+    )
+
+    # Detecter les dates invalides
+    dates_invalides = df_propre["date_contact"].isna()
+
+    # Compter les rejets
+    rejets["date_invalide"] = int(dates_invalides.sum())
+
+    # Supprimer les dates invalides
+    df_propre = df_propre[~dates_invalides]
 
     return df_propre, rejets
 
@@ -72,3 +105,7 @@ if __name__ == "__main__":
     # Verifier les valeurs manquantes restantes
     print("\nValeurs manquantes apres nettoyage :")
     print(df_propre.isna().sum())
+
+    # Verifier les types des colonnes apres nettoyage
+    print("\nTypes apres nettoyage :")
+    print(df_propre.dtypes)
