@@ -15,6 +15,7 @@ def explorer_donnees(df):
         "colonnes": df.columns,
         "types": df.dtypes,
         "valeurs_manquantes": df.isna().sum(),
+        # Les SIREN et departements sont des identifiants, pas des quantites
         "colonnes_a_convertir_en_numerique": []
     }
 
@@ -43,7 +44,7 @@ def nettoyer_donnees(df):
     # Verifier que les SIREN contiennent exactement 9 chiffres
     siren_invalides = (df_propre["siren"].str.len() != 9) | (~df_propre["siren"].str.isdigit())
 
-    #compter les rejets
+    # Compter les rejets
     rejets["siren_invalide"]= int(siren_invalides.sum())
 
     #supprimer les siren invalides
@@ -124,9 +125,13 @@ if __name__ == "__main__":
     print("\nNombre total de rejets :", total_rejets)
 
     # Calculer le taux de rejet
-    taux_rejet = total_rejets / len(df) * 100
-    print(f"Taux de rejet : {taux_rejet:.2f} %")
+    if len(df) > 0: 
+        taux_rejet = total_rejets / len(df) * 100
+    else:
+        taux_rejet = 0
 
+    print(f"Taux de rejet : {taux_rejet:.2f} %")
+ 
     # Verifier les doublons restants
     print("Doublons restants :", df_propre.duplicated().sum())
 
