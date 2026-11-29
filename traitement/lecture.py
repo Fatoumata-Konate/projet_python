@@ -58,7 +58,7 @@ def nettoyer_donnees(df):
     #supprimer les departements invalides
     df_propre = df_propre[~departements_invalides]
 
-        # Convertir directement la colonne en dates
+    # Convertir la colonne en dates
     df_propre["date_contact"] = pd.to_datetime(
         df_propre["date_contact"],
         format="%Y-%m-%d",
@@ -73,6 +73,15 @@ def nettoyer_donnees(df):
 
     # Supprimer les dates invalides
     df_propre = df_propre[~dates_invalides]
+
+    # Detecter les lignes identiques
+    doublons = df_propre.duplicated()
+
+    # Compter les doublons
+    rejets["doublon"] = int(doublons.sum())
+
+    # Supprimer les doublons
+    df_propre = df_propre[~doublons]
 
     return df_propre, rejets
 
@@ -109,3 +118,17 @@ if __name__ == "__main__":
     # Verifier les types des colonnes apres nettoyage
     print("\nTypes apres nettoyage :")
     print(df_propre.dtypes)
+
+    # Calculer le nombre total de rejets
+    total_rejets = sum(rejets.values())
+    print("\nNombre total de rejets :", total_rejets)
+
+    # Calculer le taux de rejet
+    taux_rejet = total_rejets / len(df) * 100
+    print(f"Taux de rejet : {taux_rejet:.2f} %")
+
+    # Verifier les doublons restants
+    print("Doublons restants :", df_propre.duplicated().sum())
+
+    # Verifier la coherence du bilan
+    print("Bilan coherent :", len(df) == len(df_propre) + total_rejets)
