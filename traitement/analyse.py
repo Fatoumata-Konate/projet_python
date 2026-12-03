@@ -39,7 +39,7 @@ def compter_par_segment_et_categorie(df):
 def calculer_delais(df):
     """Q6 (NumPy) : délai moyen et médian en jours entre contact et dernière annonce.
     Les prospects sans annonce sont exclus (ils n'ont pas de délai)."""
-    delais = df["delai_jours"].dropna().to_numpy()
+    delais = np.abs(df["delai_jours"].dropna().to_numpy())
 
     if len(delais) == 0:                      # aucun prospect avec annonce
         return {"nb_prospects": 0, "delai_moyen": None, "delai_median": None}
