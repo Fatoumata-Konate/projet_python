@@ -79,7 +79,7 @@ if __name__ == "__main__":
         "derniere_annonce": ["2025-06-10", None, "2019-03-01", None, None],
     })
     exemple["date_contact"] = pd.to_datetime(exemple["date_contact"])
-    exemple["date_derniere_annonce"] = pd.to_datetime(exemple["date_gitderniere_annonce"])
+    exemple["date_derniere_annonce"] = pd.to_datetime(exemple["date_derniere_annonce"])
 
     resultats = analyser(exemple)
 
