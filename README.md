@@ -49,3 +49,28 @@ Après nettoyage, aucune valeur manquante ni aucun doublon ne subsiste.
 Le module peut être testé indépendamment avec la commande :
 
 `python traitement/lecture.py`
+
+
+
+Enrichissement avec l'API BODACC
+Le module traitement/enrichissement.py utilise l'API BODACC pour savoir si les entreprises du fichier ont des annonces légales.
+
+Fonctions
+recherche_annonces(siren) : appelle l'API pour un SIREN et renvoie la réponse ou None si ça ne marche pas.
+resumer_annonces(donnees) : garde seulement les infos utiles de la réponse.
+interroger_sirens(sirens) : appelle l'API une seule fois par SIREN et garde les réponses dans un dictionnaire.
+enrichir(df_propre) : ajoute les infos de l'API au tableau nettoyé et renvoie le nombre d'appels.
+
+Choix
+On appelle pas l'API pour chaque ligne,on prend d'abord les SIREN distincts donc on fait 42 appels au lieu de 279.
+Les réponses sont gardées dans un dictionnaire pour ne pas rappeler un SIREN déjà fait.
+On vérifie le status_code avant de lire le json et on met un timeout de 5 secondes.
+On distingue 3 cas: avec_annonce, sans_annonce (normal car les SIREN sont fictifs) et erreur si l'appel ne marche pas.
+Les annonces sont triées de la plus récente à la plus ancienne pour être sûr d'avoir la dernière.
+
+Colonnes ajoutées
+statut_api, nb_annonces, date_derniere_annonce et type_derniere_annonce.
+la date est au même format que date_contact pour pouvoir calculer les délais facilement.
+
+Test du module
+python traitement/enrichissement.py
