@@ -86,3 +86,44 @@ X prospects ont une annonce, Y n'en ont pas et Z sont en erreur.
 ### Test du module
 
 `python traitement/enrichissement.py`
+## Analyse des prospects
+
+Le module `traitement/analyse.py` classe les prospects et calcule les statistiques demandées à l'aide de pandas et NumPy.
+
+### Fonctions développées
+
+- `classer_prospects(df)` : ajoute une colonne `categorie` (annonce récente, annonce ancienne ou sans annonce).
+- `compter_par_segment_et_categorie(df)` : compte les prospects par segment et par catégorie.
+- `calculer_delais(df)` : calcule avec NumPy le délai moyen et médian (en jours) entre la date de contact et la dernière annonce.
+- `departements_sans_annonce(df)` : donne les départements qui ont le plus de prospects sans annonce.
+- `analyser(df)` : lance toutes les étapes et renvoie les résultats dans un dictionnaire.
+
+### Choix de classement
+
+- **Sans annonce** : l'API BODACC n'a trouvé aucune annonce pour le SIREN. C'est le cas le plus fréquent, car la plupart des SIREN du fichier sont fictifs.
+- **Annonce récente** : la dernière annonce date de 730 jours (2 ans) ou moins par rapport à la date de contact.
+- **Annonce ancienne** : la dernière annonce date de plus de 730 jours.
+
+Le délai est calculé en valeur absolue : une annonce parue avant ou après la date de contact est considérée comme récente si l'écart est inférieur ou égal à 730 jours. Les prospects sans annonce ne sont pas pris en compte dans le calcul des délais.
+
+### Résultats
+
+| Catégorie | Nombre de prospects |
+|---|---:|
+| Annonce récente | XX |
+| Annonce ancienne | XX |
+| Sans annonce | XX |
+
+Délai moyen : XX jours. Délai médian : XX jours.
+
+Départements avec le plus de prospects sans annonce : XX, XX, XX.
+
+### Conclusion
+
+La grande majorité des prospects n'a aucune annonce au BODACC, ce qui s'explique par le fait que les SIREN sont fictifs. Les départements qui ressortent en tête sont surtout ceux où il y a le plus de prospects au départ : ce classement reflète donc la répartition du fichier plutôt qu'une vraie particularité de ces départements.
+
+### Test du module
+
+`python traitement/analyse.py`
+
+
