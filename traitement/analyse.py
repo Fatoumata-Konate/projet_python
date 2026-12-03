@@ -14,12 +14,13 @@ def classer_prospects(df, seuil_jours=SEUIL_RECENT_JOURS):
     df = df.copy()
 
     # Nombre de jours entre la dernière annonce et la date de contact
-    df["delai_jours"] = (df["date_contact"] - df["derniere_annonce"]).dt.days
+    df["delai_jours"] = (df["date_contact"] - df["date_derniere_annonce"]).dt.days
 
     def choisir_categorie(ligne):
-        if pd.isna(ligne["derniere_annonce"]):
+        if pd.isna(ligne["date_derniere_annonce"]):
             return SANS                       # aucune annonce : cas le plus fréquent
         if abs(ligne["delai_jours"]) <= seuil_jours:
+
             return RECENTE
         return ANCIENNE
 
@@ -75,10 +76,10 @@ if __name__ == "__main__":
         "departement": ["69", "75", "69", "13", "69"],
         "segment": ["industrie", "commerce", "industrie", "commerce", "sante"],
         "date_contact": ["2026-01-22", "2026-02-05", "2026-03-10", "2026-04-01", "2026-05-02"],
-        "derniere_annonce": ["2025-06-10", None, "2019-03-01", None, None],
+        "date_derniere_annonce": ["2025-06-10", None, "2019-03-01", None, None],
     })
     exemple["date_contact"] = pd.to_datetime(exemple["date_contact"])
-    exemple["derniere_annonce"] = pd.to_datetime(exemple["derniere_annonce"])
+    exemple["date_derniere_annonce"] = pd.to_datetime(exemple["date_derniere_annonce"])
 
     resultats = analyser(exemple)
 
