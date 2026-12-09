@@ -81,7 +81,8 @@ la date est au même format que date_contact pour pouvoir calculer les délais f
 
 Sur les 279 prospects il y a 42 SIREN différents donc 42 appels à l'API.
 
-X prospects ont une annonce, Y n'en ont pas et Z sont en erreur.
+0 prospect a une annonce, 279 n'en ont pas et 0 sont en erreur.git add README.md
+
 
 ### Test du module
 
