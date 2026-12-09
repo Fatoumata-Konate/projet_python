@@ -110,13 +110,21 @@ Le délai est calculé en valeur absolue : une annonce parue avant ou après la 
 
 | Catégorie | Nombre de prospects |
 |---|---:|
-| Annonce récente | XX |
-| Annonce ancienne | XX |
-| Sans annonce | XX |
+| Annonce récente | 0 |
+| Annonce ancienne | 0  |
+| Sans annonce | 279 |
 
-Délai moyen : XX jours. Délai médian : XX jours.
+Délai moyen : None. Délai médian : None.
 
-Départements avec le plus de prospects sans annonce : XX, XX, XX.
+Départements avec le plus de prospects sans annonce :| Catégorie | Nombre de prospects |
+|---|---|
+| Annonce récente | 0 |
+| Annonce ancienne | 0 |
+| Sans annonce | 279 |
+
+Délai moyen : None. Délai médian : None.
+
+Départements avec le plus de prospects sans annonce : 64 (18), 56 (16), 29 (15), 33 (12), 67 (12).
 
 ### Conclusion
 

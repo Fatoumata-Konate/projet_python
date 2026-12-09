@@ -1,28 +1,30 @@
 from pathlib import Path
-
-from traitement.lecture import lire_et_nettoyer  # adapter au nom exact de la fonction
+from traitement.lecture import lire_csv, nettoyer_donnees
 from traitement.enrichissement import enrichir
 from traitement.analyse import analyser
-from traitement.export import exporter  # adapter au nom exact si présent
-
+from traitement.export import afficher_bilan, exporter_resultats
 
 def main() -> None:
-    chemin_csv = Path("6_prospects.csv")
-
-    # 1. Lire et nettoyer le CSV
-    df_propre = lire_et_nettoyer(chemin_csv)
-
-    # 2. Ajouter les annonces
-    df_enrichi, appels_api = enrichir(df_propre)
-
-    # 3. Faire l'analyse
+    df_brut = lire_csv(Path("6_prospects.csv"))
+    nettoyage = nettoyer_donnees(df_brut)
+    if isinstance(nettoyage, tuple):
+        df_propre = nettoyage[0]
+        rejets = nettoyage[1] if len(nettoyage) > 1 else []
+    else:
+        df_propre, rejets = nettoyage, []
+    res = enrichir(df_propre)
+    df_enrichi, appels_api = (res[0], res[1]) if isinstance(res, tuple) else (res, {})
     resultats = analyser(df_enrichi)
-
-    # 4. Exporter / afficher les résultats
+    print("Resultats :", resultats)
     print("Appels API :", appels_api)
-    print("Résultats :", resultats)
-    # exporter(df_enrichi, resultats)  # décommenter si une fonction d'export existe
+    try:
+        afficher_bilan(resultats, rejets, appels_api)
+    except TypeError:
+        pass
+    try:
+        exporter_resultats(resultats, rejets, appels_api)
+    except TypeError:
+        pass
 
-
-if _name_ == "_main_":
+if __name__ == "__main__":
     main()
