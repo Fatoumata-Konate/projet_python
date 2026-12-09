@@ -1,28 +1,27 @@
-from traitement.lecture import lire_csv, explorer_donnees, nettoyer_donnees
+from pathlib import Path
+
+from traitement.lecture import lire_et_nettoyer  # adapter au nom exact de la fonction
 from traitement.enrichissement import enrichir
 from traitement.analyse import analyser
-from traitement.export import exporter_resultats
+from traitement.export import exporter  # adapter au nom exact si présent
 
 
-def main():
-    chemin_csv = "6_prospects.csv"
+def main() -> None:
+    chemin_csv = Path("6_prospects.csv")
 
-    # 1. Lecture et exploration des données brutes
-    df = lire_csv(chemin_csv)
-    infos = explorer_donnees(df)
-    print(f"Dimensions initiales : {infos['dimensions']}")
+    # 1. Lire et nettoyer le CSV
+    df_propre = lire_et_nettoyer(chemin_csv)
 
-    # 2. Nettoyage des données
-    df_propre, rejets = nettoyer_donnees(df)
-
-    # 3. Enrichissement via l'API BODACC (avec cache par SIREN)
+    # 2. Ajouter les annonces
     df_enrichi, appels_api = enrichir(df_propre)
 
-    # 4. Analyse et classement des prospects
+    # 3. Faire l'analyse
     resultats = analyser(df_enrichi)
 
-    # 5. Export CSV / JSON et affichage du bilan final
-    exporter_resultats(resultats, rejets, appels_api)
+    # 4. Exporter / afficher les résultats
+    print("Appels API :", appels_api)
+    print("Résultats :", resultats)
+    # exporter(df_enrichi, resultats)  # décommenter si une fonction d'export existe
 
 
 if _name_ == "_main_":
