@@ -110,14 +110,13 @@ Le délai est calculé en valeur absolue : une annonce parue avant ou après la 
 
 | Catégorie | Nombre de prospects |
 |---|---:|
-| Annonce récente | XX |
-| Annonce ancienne | XX |
-| Sans annonce | XX |
+| Annonce récente | 0 |
+| Annonce ancienne | 0 |
+| Sans annonce | 279 |
 
-Délai moyen : XX jours. Délai médian : XX jours.
+Délai moyen : non calculable. Délai médian : non calculable. Aucun prospect n'a d'annonce, donc il n'y a aucun délai à calculer.
 
-Départements avec le plus de prospects sans annonce : XX, XX, XX.
-
+Départements avec le plus de prospects sans annonce : 64 (18), 56 (16), 29 (15).
 ### Conclusion
 
 La grande majorité des prospects n'a aucune annonce au BODACC, ce qui s'explique par le fait que les SIREN sont fictifs. Les départements qui ressortent en tête sont surtout ceux où il y a le plus de prospects au départ : ce classement reflète donc la répartition du fichier plutôt qu'une vraie particularité de ces départements.
